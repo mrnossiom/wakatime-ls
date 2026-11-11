@@ -11,7 +11,7 @@ categories = ["development-tools"]
 license = "CECILL-2.1"
 
 [dependencies]
-lsp-server = "0.7"
+lsp-server = "0.10"
 ls-types = "0.0"
 serde = "1"
 serde_json = "1"

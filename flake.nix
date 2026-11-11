@@ -1,12 +1,9 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
 
     rust-overlay.url = "github:oxalica/rust-overlay";
     rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
-
-    gitignore.url = "github:hercules-ci/gitignore.nix";
-    gitignore.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -14,7 +11,6 @@
       self,
       nixpkgs,
       rust-overlay,
-      gitignore,
     }:
     let
       inherit (nixpkgs.lib) genAttrs getExe;
@@ -47,7 +43,7 @@
 
       packages = forAllPkgs (pkgs: rec {
         default = wakatime-ls;
-        wakatime-ls = pkgs.callPackage ./package.nix { inherit gitignore; };
+        wakatime-ls = pkgs.callPackage ./package.nix { };
       });
       apps = forAllSystems (system: rec {
         default = wakatime-ls;
@@ -58,7 +54,7 @@
         pkgs:
         let
           file-rust-toolchain = pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
-          rust-toolchain = file-rust-toolchain.override { extensions = [ "rust-analyzer" ]; };
+          rust-toolchain = file-rust-toolchain.override { extensions = [ "rust-analyzer" "rust-src" ]; };
         in
         {
           default = pkgs.mkShell {
@@ -70,8 +66,6 @@
 
               wakatime-cli
             ];
-
-            RUST_SRC_PATH = pkgs.rustPlatform.rustLibSrc;
 
             RUST_LOG = "info";
           };

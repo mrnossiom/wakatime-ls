@@ -1,6 +1,5 @@
 {
   lib,
-  gitignore,
 
   rustPlatform,
   makeWrapper,
@@ -9,9 +8,8 @@
 
 let
   inherit (lib) makeBinPath;
-  inherit (gitignore.lib) gitignoreSource;
 
-  src = gitignoreSource ./.;
+  src = ./.;
   cargoTOML = lib.importTOML "${src}/Cargo.toml";
 in
 rustPlatform.buildRustPackage {
